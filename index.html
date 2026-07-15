@@ -90,6 +90,22 @@
     .cards { grid-template-columns: 1fr; }
     .phase { grid-template-columns: 1fr; gap: 6px; }
   }
+
+  @page { size: letter portrait; margin: 0.5in 0.55in; }
+  @media print {
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    html, body { background: #fff; }
+    .ribbon .wrap, .wrap { padding-left: 0; padding-right: 0; }
+    .hero { padding: 8px 0 22px; }
+    .hero h1 { font-size: 27px; }
+    .hero .lede { font-size: 15px; }
+    section { padding: 22px 0; }
+    .card, .finding, .phase { break-inside: avoid; page-break-inside: avoid; }
+    section h2, .finding h3, .phase .what h3 { break-after: avoid; page-break-after: avoid; }
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    a { color: var(--brick); text-decoration: none; }
+    .close, footer { break-inside: avoid; }
+  }
 </style>
 </head>
 <body>
