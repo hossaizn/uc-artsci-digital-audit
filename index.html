@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UC Arts &amp; Sciences: Digital Presence Audit &amp; 90-Day Plan</title>
+<meta name="description" content="An independent digital presence audit of the UC College of Arts and Sciences website, with a 90-day plan. A work sample by Zulqarnayan Hossain.">
+<style>
+  :root {
+    --paper: #f7f6f2;
+    --card: #ffffff;
+    --ink: #191919;
+    --body: #33322e;
+    --muted: #6a685f;
+    --line: #e3e1d8;
+    --brick: #a01a2e;
+    --brick-soft: #f3e4e6;
+    --green: #2f6b46;
+    --amber: #9a6a12;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 30px rgba(0,0,0,.06);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--paper); color: var(--body);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .display { font-family: Georgia, "Times New Roman", serif; color: var(--ink); letter-spacing: -0.01em; }
+  a { color: var(--brick); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+  /* Top ribbon */
+  .ribbon { background: var(--ink); color: #f2f1ec; font-size: 13px; }
+  .ribbon .wrap { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; align-items: center; padding-top: 10px; padding-bottom: 10px; }
+  .ribbon strong { color: #fff; }
+  .ribbon .tag { color: #bdb9ac; }
+
+  /* Hero */
+  .hero { padding: 56px 0 30px; border-bottom: 1px solid var(--line); }
+  .eyebrow { text-transform: uppercase; letter-spacing: .16em; font-size: 12px; font-weight: 700; color: var(--brick); margin-bottom: 14px; }
+  .hero h1 { font-size: 40px; line-height: 1.1; margin: 0 0 16px; }
+  .hero .lede { font-size: 19px; color: var(--body); max-width: 40em; }
+  .hero .thesis { margin-top: 22px; padding: 16px 20px; background: var(--brick-soft); border-left: 3px solid var(--brick); border-radius: 0 8px 8px 0; font-size: 16px; color: #4a2a2f; }
+  .meta-row { margin-top: 22px; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 20px; }
+
+  /* Sections */
+  section { padding: 40px 0; border-bottom: 1px solid var(--line); }
+  section h2 { font-size: 26px; margin: 0 0 6px; }
+  .sub { color: var(--muted); font-size: 15px; margin: 0 0 24px; }
+
+  /* Scorecard */
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; box-shadow: var(--shadow); }
+  .card .axis { font-weight: 700; color: var(--ink); font-size: 15px; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 3px 9px; border-radius: 999px; margin-top: 8px; }
+  .pill.good { background: #e7f1ea; color: var(--green); }
+  .pill.gap { background: #fbeede; color: var(--amber); }
+  .pill.frontier { background: var(--brick-soft); color: var(--brick); }
+  .card p { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+
+  /* Finding blocks */
+  .finding { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; margin-bottom: 18px; box-shadow: var(--shadow); }
+  .finding h3 { font-size: 19px; margin: 0 0 4px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .finding h3 .num { font-size: 13px; color: var(--brick); font-weight: 700; font-family: -apple-system, sans-serif; }
+  .kv { margin: 14px 0 0; }
+  .kv .k { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .kv .v { margin: 2px 0 12px; font-size: 15px; }
+  .kv .v:last-child { margin-bottom: 0; }
+  .kv .v.fix { color: #23331f; background: #eef3ea; border-radius: 8px; padding: 10px 14px; border-left: 3px solid var(--green); }
+  code { background: #efeee8; border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; font-size: 13px; font-family: "SF Mono", ui-monospace, Menlo, monospace; color: #4a2a2f; }
+
+  /* Timeline */
+  .phase { display: grid; grid-template-columns: 92px 1fr; gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .phase:first-child { border-top: none; }
+  .phase .when { font-family: Georgia, serif; font-size: 20px; color: var(--brick); font-weight: 700; }
+  .phase .what h3 { margin: 0 0 8px; font-size: 17px; }
+  .phase ul { margin: 0; padding-left: 18px; }
+  .phase li { margin-bottom: 5px; font-size: 15px; }
+
+  /* Close */
+  .close p { font-size: 16px; max-width: 42em; }
+  .signature { margin-top: 20px; font-family: Georgia, serif; font-size: 18px; color: var(--ink); }
+
+  footer { padding: 30px 0 50px; font-size: 13px; color: var(--muted); }
+  footer .disclaimer { border-top: 1px solid var(--line); padding-top: 18px; }
+
+  @media (max-width: 620px) {
+    .hero h1 { font-size: 30px; }
+    .cards { grid-template-columns: 1fr; }
+    .phase { grid-template-columns: 1fr; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="ribbon">
+    <div class="wrap">
+      <span><strong>Independent work sample.</strong> <span class="tag">Not affiliated with or endorsed by the University of Cincinnati.</span></span>
+      <span class="tag">Prepared by Zulqarnayan Hossain for the Digital Marketing Specialist role</span>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Digital Presence Audit &amp; 90-Day Plan</div>
+      <h1>UC College of Arts &amp; Sciences: a strong web foundation, and the AI-search frontier it hasn't crossed yet.</h1>
+      <p class="lede">I reviewed the live College of Arts and Sciences website the way I would in the first week of this job. The fundamentals are well built. The opportunity is in how the site shows up in AI-generated answers, where the next class of prospective students is already searching.</p>
+      <div class="thesis"><strong>Where I would focus:</strong> the team has already built the hard basics. My value on day one is answer-engine and generative-engine optimization, the emerging practices this posting names, before peer institutions get there.</div>
+      <div class="meta-row">
+        <span>Site reviewed: <strong>artsci.uc.edu</strong></span>
+        <span>Method: live inspection of public homepage</span>
+        <span>Date: July 14, 2026</span>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <h2>The scorecard</h2>
+      <p class="sub">Four axes this role touches, rated from what the live site shows.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="axis">Accessibility (504 / 508 / WCAG)</div>
+          <span class="pill good">Strong foundation</span>
+          <p>A skip-to-content link, a single clear H1, a logical heading order, a declared page language, and extensive ARIA and role scaffolding are all in place. This is a site built by people who take 508 seriously.</p>
+        </div>
+        <div class="card">
+          <div class="axis">SEO fundamentals</div>
+          <span class="pill good">Strong, one quick fix</span>
+          <p>Clean title, canonical tag, Open Graph and Twitter cards with a share image, and a valid meta description. One small copy error in that description is the only quick win here.</p>
+        </div>
+        <div class="card">
+          <div class="axis">AEO / GEO readiness</div>
+          <span class="pill frontier">The real frontier</span>
+          <p>Base structured data exists, but there is no program, course, or FAQ schema. That is precisely what AI answer engines need to cite A&amp;S when a student asks them what to study. This is the gap worth owning.</p>
+        </div>
+        <div class="card">
+          <div class="axis">Analytics &amp; content governance</div>
+          <span class="pill gap">Set the cadence</span>
+          <p>The site's platform supports strong content governance. The win is a repeatable reporting rhythm that turns analytics into recommendations that reach the academic units.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>What I found, and what I'd do about it</h2>
+      <p class="sub">Every finding below is paired with the specific fix I would run.</p>
+
+      <div class="finding">
+        <h3><span class="num">01</span> The AEO/GEO gap: no program, course, or FAQ schema</h3>
+        <div class="kv">
+          <div class="k">What I found</div>
+          <div class="v">The homepage ships valid structured data, but only the base types: <code>CollegeOrUniversity</code>, <code>PostalAddress</code>, and <code>WebPage</code>. There is no <code>EducationalOccupationalProgram</code>, no <code>Course</code>, and no <code>FAQPage</code> markup anywhere in the page.</div>
+          <div class="k">Why it matters</div>
+          <div class="v">A growing share of prospective students no longer start at a search box. They ask ChatGPT, Perplexity, or Google's AI Overviews questions like "what can I study in the liberal arts at the University of Cincinnati" or "what do you do with an anthropology degree from UC." Those tools answer from structured, machine-readable facts. Without program and FAQ schema, A&amp;S is legible to a human reader but nearly invisible to the engine writing the answer.</div>
+          <div class="k">The fix</div>
+          <div class="v fix">Roll out <code>EducationalOccupationalProgram</code> and <code>Course</code> schema across the 40+ undergraduate majors, and add <code>FAQPage</code> markup to the highest-intent admissions and program pages, answering the exact questions students ask AI in plain language. Built once as a template, the pattern scales across every program page.</div>
+        </div>
+      </div>
+
+      <div class="finding">
+        <h3><span class="num">02</span> A copy error in the homepage meta description</h3>
+        <div class="kv">
+          <div class="k">What I found</div>
+          <div class="v">The live meta description reads "College of Arts and Science provides students with an immersive liberal arts education..." The college's name is Arts and <em>Sciences</em>, and the sentence starts with the college rather than a benefit to the student.</div>
+          <div class="k">Why it matters</div>
+          <div class="v">This is the first line a prospective student sees under the search result, and it carries the college's name incorrectly. It is a small thing, but it is public, and it is the kind of detail a website steward is trusted to catch.</div>
+          <div class="k">The fix</div>
+          <div class="v fix">Correct the name and lead with the student outcome, then sweep the other unit and program pages for the same class of error. Two minutes on the homepage, real polish across the college.</div>
+        </div>
+      </div>
+
+      <div class="finding">
+        <h3><span class="num">03</span> Content images delivered as CSS backgrounds</h3>
+        <div class="kv">
+          <div class="k">What I found</div>
+          <div class="v">The homepage renders most of its imagery through CSS background images rather than semantic <code>&lt;img&gt;</code> elements. Only a handful of true image tags appear in the markup.</div>
+          <div class="k">Why it matters</div>
+          <div class="v">Background images cannot carry alt text and are not indexed the way content images are. Where an image is decorative, that is fine. Where it carries meaning (a photo that tells the college's story), it is invisible to both screen readers and image search. It is a small crawlability and accessibility leak worth closing on the pages that matter.</div>
+          <div class="k">The fix</div>
+          <div class="v fix">Audit hero and story imagery on top program pages, and move meaning-carrying photos to real <code>&lt;img&gt;</code> tags with descriptive alt text, keeping backgrounds for decorative images only. Prioritize the pages that drive admissions traffic.</div>
+        </div>
+      </div>
+
+      <div class="finding">
+        <h3><span class="num">04</span> The accessibility foundation is strong: keep it that way with a standing check</h3>
+        <div class="kv">
+          <div class="k">What I found</div>
+          <div class="v">Skip link present, one H1, ordered headings, declared language, and heavy ARIA and role usage. The 508 fundamentals are a priority for whoever built this.</div>
+          <div class="k">Why it matters</div>
+          <div class="v">Automated presence of ARIA is not the same as correct usage, and a large site drifts as units publish their own pages. The risk is not today's homepage; it is next quarter's new department page.</div>
+          <div class="k">The fix</div>
+          <div class="v fix">Stand up a lightweight recurring check (axe or WAVE plus a keyboard and screen-reader pass) on new and updated unit pages, and give faculty and staff editors a short accessibility checklist. This protects the standard the team has already set.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>My first 90 days</h2>
+      <p class="sub">How I would sequence this, from listening to shipping to measuring.</p>
+
+      <div class="phase">
+        <div class="when">0&ndash;30</div>
+        <div class="what">
+          <h3>Listen, map, and bank the quick wins</h3>
+          <ul>
+            <li>Sit with the marketing and communications team and the academic units to learn priorities before changing anything.</li>
+            <li>Review GA4 and Search Console to learn how the college is found today, and where students drop off.</li>
+            <li>Fix the meta description error and run the same sweep across unit and program pages.</li>
+            <li>Map current schema coverage and accessibility state across the top program pages.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="when">31&ndash;60</div>
+        <div class="what">
+          <h3>Build the AI-search layer</h3>
+          <ul>
+            <li>Template and roll out program and course schema across the majors.</li>
+            <li>Add FAQ schema and plain-language answers to high-intent admissions pages, built from the real questions students ask AI tools.</li>
+            <li>Move meaning-carrying imagery to semantic tags with alt text on priority pages.</li>
+            <li>Draft a shared digital marketing and content calendar with the units so campaigns and updates stay coordinated.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="when">61&ndash;90</div>
+        <div class="what">
+          <h3>Measure, report, and scale</h3>
+          <ul>
+            <li>Segment AI-assistant and AI-Overview referral traffic in GA4 so AEO/GEO gains are visible, not assumed.</li>
+            <li>Ship the first monthly digital performance report to the units, translating data into a short list of recommendations.</li>
+            <li>Stand up the recurring accessibility check for new and updated pages.</li>
+            <li>Set the next quarter's priorities with leadership based on what the data now shows.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="wrap">
+      <h2>Why I built this</h2>
+      <p>I am a UC alum and a former UC data co-op, so I know how many units one web team serves and how large the scale runs. Rather than walk into an interview and say I could do this job, I wanted to show the judgment I would bring: recognizing good work where it exists, finding the change that matters most, and bringing a concrete plan to make it. If this plan helps the team even without hiring me, it was worth building.</p>
+      <div class="signature">Zulqarnayan Hossain</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="disclaimer">
+        Independent analysis by Zulqarnayan Hossain, prepared from publicly available information as a work sample for the Digital Marketing Specialist application. Not affiliated with, authorized by, or endorsed by the University of Cincinnati or the College of Arts and Sciences. Findings reflect the live homepage as observed on July 14, 2026.<br><br>
+        <a href="mailto:hossainzulqarnayan@gmail.com">hossainzulqarnayan@gmail.com</a> &nbsp;&middot;&nbsp;
+        <a href="https://www.linkedin.com/in/zulqarnayan-hossain/">LinkedIn</a> &nbsp;&middot;&nbsp;
+        <a href="https://quarteraisolutions.com">quarteraisolutions.com</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
